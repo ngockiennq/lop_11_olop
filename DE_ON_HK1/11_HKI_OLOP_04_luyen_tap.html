@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Th.S Nguyễn Ngọc Kiên - 0987 473 509 - Luyện tập</title>
+    <style>
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f7fbff; color: #1c2b3a; line-height: 1.6; }
+        .topbar { position: sticky; top: 0; z-index: 50; background: #1e88e5; color: #fff; padding: 8px 14px 6px; box-shadow: 0 2px 6px rgba(30,136,229,.25); }
+        .topbar .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 820px; margin: auto; }
+        .topbar h1 { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .stats { font-size: 13px; opacity: .95; }
+        .bar { max-width: 820px; margin: 6px auto 0; height: 6px; background: rgba(255,255,255,.35); border-radius: 3px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; width: 0; background: #fff; transition: width .3s; }
+        .tbtn { background: #fff; color: #1565c0; border: none; border-radius: 4px; padding: 5px 12px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .tbtn:hover { background: #e3f0fb; }
+        main { max-width: 820px; margin: auto; padding: 14px; }
+        details.settings { background: #fff; border: 1px solid #b3d4fc; border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; }
+        details.settings summary { cursor: pointer; font-weight: bold; color: #1565c0; }
+        .setrow { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 6px; font-size: 14px; }
+        .setrow label { cursor: pointer; }
+        .setbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .sbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 7px 14px; cursor: pointer; font-weight: bold; }
+        .sbtn:hover { background: #1565c0; }
+        .sbtn.warn { background: #ef6c00; }
+        .sbtn.warn:hover { background: #e65100; }
+        #note { font-size: 12px; color: #8a5a00; margin-top: 6px; min-height: 1em; }
+        h3.parttitle { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin: 26px 0 12px; text-transform: uppercase; font-size: 17px; }
+        .question { background: #eef6fc; border: 2px solid #b3d4fc; border-radius: 6px; padding: 14px; margin-bottom: 16px; overflow-x: auto; }
+        .question:not(.shown) { display: none; }
+        .question.s-correct { border-color: #28a745; }
+        .question.s-wrong { border-color: #dc3545; }
+        .question.s-partial { border-color: #ff9800; }
+        .hide-done .question.done-hide { display: none; }
+        .qtext { margin-bottom: 12px; word-wrap: break-word; }
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+        #moreWrap { text-align: center; margin: 6px 0 18px; }
+        #moreBtn { background: #fff; color: #1565c0; border: 2px dashed #1e88e5; border-radius: 6px; padding: 10px 22px; font-weight: bold; cursor: pointer; }
+        #moreBtn:hover { background: #e3f0fb; }
+        .submit-wrap { text-align: center; margin: 20px 0 30px; }
+        .submit-lt-btn { background: #28a745; color: #fff; border: none; border-radius: 6px; padding: 12px 32px; font-size: 17px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 8px rgba(40,167,69,.3); }
+        .submit-lt-btn:hover { background: #218838; }
+        .opt { display: flex; gap: 8px; align-items: flex-start; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 9px 11px; margin: 7px 0; cursor: pointer; transition: .2s; }
+        .opt:hover:not(.locked) { background: #e3f0fb; border-color: #1e88e5; }
+        .opt.selected { background: #e3f0fb; border-color: #1e88e5; box-shadow: inset 3px 0 0 #1e88e5; }
+        .opt:focus-visible, .tfb button:focus-visible { outline: 3px solid #ff9800; outline-offset: 1px; }
+        .opt.locked { cursor: default; }
+        .opt.locked:not(.correct):not(.wrong) { opacity: .55; }
+        .opt.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .lab { font-weight: bold; min-width: 1.7em; }
+        .ob { flex: 1; min-width: 0; overflow-x: auto; }
+        .tfrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid #b3d4fc; border-radius: 4px; padding: 8px 10px; margin: 7px 0; }
+        .tfrow.r-ok { border-color: #28a745; }
+        .tfrow.r-bad { border-color: #dc3545; }
+        .tfc { flex: 1 1 60%; min-width: 0; overflow-x: auto; }
+        .tfb { display: flex; gap: 8px; }
+        .tfb button { padding: 6px 16px; font-weight: bold; border: 2px solid #b3d4fc; background: #fff; border-radius: 5px; cursor: pointer; }
+        .tfb button:hover:not(:disabled) { background: #e3f0fb; }
+        .tfb button.selected { background: #e3f0fb; border-color: #1e88e5; color: #1565c0; }
+        .tfb button:disabled { cursor: default; }
+        .tfb button.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .tfb button.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .shortrow { display: flex; gap: 8px; flex-wrap: wrap; }
+        .sans { width: 190px; max-width: 100%; padding: 9px 12px; font-size: 18px; font-weight: bold; border: 2px solid #1e88e5; border-radius: 5px; color: #1565c0; }
+        .sans.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .sans.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .chk { display: none; }
+        .essay-input { width: 100%; padding: 10px 12px; font-size: 16px; font-family: Arial, sans-serif; border: 2px solid #b3d4fc; border-radius: 5px; min-height: 110px; resize: vertical; background: #fff; }
+        .essay-input:focus { border-color: #1e88e5; outline: none; }
+        .true-ans { margin-top: 10px; color: #28a745; font-weight: bold; }
+        .fb { margin-top: 8px; font-weight: bold; min-height: 1.2em; }
+        .f-correct { color: #28a745; } .f-wrong { color: #dc3545; } .f-partial { color: #ef6c00; }
+        .qtools { margin-top: 6px; }
+        .sol-btn { background: #17a2b8; color: #fff; border: none; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-weight: bold; }
+        .sol-btn:hover { background: #138496; }
+        .solution-box { display: none; margin-top: 12px; padding: 14px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+        .modal.open { display: flex; }
+        .mbox { background: #fff; border-radius: 10px; width: 100%; max-width: 440px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
+        .mbox h2 { margin: 0 0 4px; color: #1565c0; }
+        .bigscore { font-size: 40px; font-weight: bold; color: #e53935; line-height: 1.2; }
+        .pct { font-size: 18px; color: #555; margin-bottom: 6px; }
+        #sumMsg { margin: 4px 0 10px; color: #333; }
+        .plist { list-style: none; padding: 0; margin: 10px 0 14px; text-align: left; }
+        .plist li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #cfe0f1; padding: 6px 0; font-size: 14px; }
+        .mbtns { display: flex; flex-direction: column; gap: 8px; }
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 44px; }
+        ol > li::marker, ul > li::marker { font-weight: bold; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 3.5em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        body { padding-bottom: 64px; }
+        .question { scroll-margin-top: 84px; }
+        .question.flash { animation: flash 1.6s ease; }
+        @keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,152,0,0); } 30% { box-shadow: 0 0 0 6px rgba(255,152,0,.7); } }
+        .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 2px solid #b3d4fc; box-shadow: 0 -2px 8px rgba(0,0,0,.08); padding: 6px 12px; }
+        .navin { max-width: 820px; margin: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nbtn { background: #1e88e5; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; }
+        .nbtn:hover { background: #1565c0; }
+        .jump { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1565c0; font-weight: bold; white-space: nowrap; }
+        .jump input { width: 62px; padding: 5px 6px; border: 2px solid #1e88e5; border-radius: 4px; font-size: 14px; text-align: center; }
+        .nav-credit { margin-left: auto; font-family: Arial, sans-serif; font-size: 12px; line-height: 1.35; color: #1565c0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+        .nav-credit:empty { display: none; }
+        #tocModal .mbox { max-width: 540px; }
+        .tocleg { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; margin: 8px 0 10px; font-size: 12px; }
+        .tocleg span { padding: 1px 9px; border: 2px solid; border-radius: 12px; }
+        .tocgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 7px; margin-bottom: 14px; }
+        .tocitem { min-height: 40px; border: 2px solid; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; }
+        .tocitem:hover { filter: brightness(.94); }
+        .t-none { background: #e2eefb; border-color: #1e88e5; color: #0d47a1; }
+        .t-correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .t-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .t-partial { background: #fff3cd; border-color: #ff9800; color: #7a4b00; }
+        @media (max-width: 600px) {
+            main { padding: 10px; } .question { padding: 10px; } .tfc { flex-basis: 100%; }
+            body { padding-bottom: 92px; }
+            .navin { justify-content: center; }
+            .nav-credit { flex-basis: 100%; max-width: 100%; margin-left: 0; text-align: center; font-size: 11px; }
+        }
+    </style>
+    <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']], processEscapes: true, macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "thoigian": "90"} },
+          startup: { typeset: false },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body>
+    <div class="topbar">
+        <div class="row">
+            <h1>Th.S Nguyễn Ngọc Kiên - 0987 473 509</h1>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="stats" id="stStats"></span>
+                <button type="button" class="tbtn" id="btnResult">📝 Nộp bài</button>
+            </div>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <main>
+        <details class="settings">
+            <summary>⚙ Tuỳ chọn luyện tập</summary>
+            <div class="setrow">
+                <label><input type="checkbox" id="optSQ"> Trộn thứ tự câu hỏi</label>
+                <label><input type="checkbox" id="optSC"> Trộn thứ tự phương án (phần 1)</label>
+                <label><input type="checkbox" id="optHide"> Ẩn các câu đã làm đúng</label>
+            </div>
+            <div class="setbtns">
+                <button type="button" class="sbtn" id="btnRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="btnRestart">Làm lại từ đầu</button>
+            </div>
+            <div id="note"></div>
+        </details>
+<section class="part" data-part="1"><h3 class="parttitle">PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3><div class="qlist"><div class="question" id="q_P1_1" data-id="P1_1" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Các nghiệm của phương trình $\sin x = \sin \dfrac{\pi}{12}$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\left[\begin{aligned}&amp;x = \dfrac{\pi}{12} + k\pi \\&amp; x = -\dfrac{\pi}{12} + k\pi\end{aligned}\right. (k \in \mathbb{Z})$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\left[\begin{aligned}&amp;x = \dfrac{\pi}{12} + k2\pi \\&amp; x = -\dfrac{\pi}{12} + k2\pi\end{aligned}\right. (k \in \mathbb{Z})$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\left[\begin{aligned}&amp;x = \dfrac{\pi}{12} + k2\pi \\&amp; x = \dfrac{11\pi}{12} + k2\pi\end{aligned}\right. (k \in \mathbb{Z})$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\left[\begin{aligned}&amp;x = \dfrac{\pi}{12} + k\pi \\&amp; x = \dfrac{11 \pi}{12} + k\pi\end{aligned}\right. (k \in \mathbb{Z})$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có \[\sin x = \sin \dfrac{\pi}{12} \Leftrightarrow \left[\begin{aligned}&amp;x = \dfrac{\pi}{12} + k2\pi\\&amp;x = \dfrac{11\pi}{12} + k2\pi\end{aligned}\right. (k \in \mathbb{Z}).\]</div></div></div><div class="question" id="q_P1_2" data-id="P1_2" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Trong các công thức lượng giác dưới đây, công thức nào đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\tan (a-b)=\dfrac{\tan a-\tan b}{1+\tan a \tan b}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$\tan (a-b)=\dfrac{\tan a-\tan b}{1-\tan a \tan b}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\tan (a-b)=\dfrac{\tan a-\tan b}{\tan a-\tan b}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$\tan (a-b)=\dfrac{\tan a-\tan b}{\tan a+\tan b}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có $\tan (a-b)=\dfrac{\tan a-\tan b}{1+\tan a \tan b}$.</div></div></div><div class="question" id="q_P1_3" data-id="P1_3" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho cấp số cộng $(u_n)$ có $u_1+u_3=8$ và $u_4=10$. Công sai của $(u_n)$ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$3$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$6$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$4$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$2$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có hệ phương trình $\left\{\begin{aligned}&amp; u_1+u_3=8\\&amp; u_4=10\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&amp; 2u_1+2d=8\\&amp; u_1+3d=10\end{aligned}\right.\Leftrightarrow\left\{\begin{aligned}&amp; u_1=1\\&amp; d=3.\end{aligned}\right.$<br> Vậy công sai $d=3$.</div></div></div><div class="question" id="q_P1_4" data-id="P1_4" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho cấp số nhân $(u_n)$, biết $u_1=12$, $\dfrac{u_3}{u_8}=243$. Tìm $u_9$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$u_9=\dfrac{4}{6\,563}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$u_9=\dfrac{4}{2\,187}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$u_9=78\,732$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$u_9=\dfrac{2}{2\,187}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có tỉ số $ \dfrac{u_3}{u_8} = \dfrac{u_1\cdot q^2}{u_1\cdot q^7} = \dfrac{1}{q^5} = 243$.<br> $ \Rightarrow q^5 = \dfrac{1}{243} = \left(\dfrac{1}{3}\right)^5 \Rightarrow q = \dfrac{1}{3} $.<br> $ u_9 = u_1 \cdot q^8 = 12 \cdot \left(\dfrac{1}{3}\right)^8 = \dfrac{12}{6\,561}= \dfrac{4}{2\,187}$.</div></div></div><div class="question" id="q_P1_5" data-id="P1_5" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Để chuẩn bị cho tiết học “ Mạng xã hội: lợi và hại”\,(Hoạt động thực hành trải nghiệm môn Toán, lớp $10$), cô A đã khảo sát thời gian sử dụng mạng xã hội trong một ngày của học sinh trong lớp $10$B và thu được mẫu số liệu như sau:</div><div class="center"><div class="tp"><div class="table-responsive"><table class="tex-table bordered"><tr><td style="text-align:center">Thời gian sử dụng</td><td style="text-align:center">$[10;20)$</td><td style="text-align:center">$[20;30)$</td><td style="text-align:center">$[30;40)$</td><td style="text-align:center">$[40;50)$</td><td style="text-align:center">$[50;60)$</td><td style="text-align:center">$[60;70)$</td></tr><tr><td style="text-align:center">mạng xã hội (phút)</td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr><tr><td style="text-align:center">Số học sinh</td><td style="text-align:center">$5$</td><td style="text-align:center">$7$</td><td style="text-align:center">$15$</td><td style="text-align:center">$6$</td><td style="text-align:center">$5$</td><td style="text-align:center">$4$</td></tr></table></div></div></div><div class="tp">Thời gian trung bình sử dụng mạng xã hội trong một ngày của học sinh lớp $10$B xấp xỉ bằng</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$38$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$32{,}6$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$36{,}7$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$37{,}6$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Số lượng học sinh là $n=5+7+15+6+5+4=42$. <br> Thời gian trung bình sử dụng mạng xã hội trong một ngày của học sinh lớp $10$B là $$\overline{x}=\dfrac{15\cdot 5+25\cdot 7+35\cdot 15+45\cdot 6+55\cdot 5+65\cdot 4}{42}=\dfrac{1\,580}{42} \approx 37{,}6 \text{ (phút)}.$$</div></div></div><div class="question" id="q_P1_6" data-id="P1_6" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Doanh thu bán hàng trong $20$ ngày được lựa chọn ngẫu nhiên của một cửa hàng được ghi lại ở bảng sau (đơn vị: triệu đồng)</div><div class="center"><div class="tp"><div class="table-responsive"><table class="tex-table bordered"><tr><td style="text-align:center">Doanh thu</td><td style="text-align:center">$[5; 7)$</td><td style="text-align:center">$[7; 9)$</td><td style="text-align:center">$[9; 11)$</td><td style="text-align:center">$[11; 13)$</td><td style="text-align:center">$[13; 15)$</td></tr><tr><td style="text-align:center">Số ngày</td><td style="text-align:center">2</td><td style="text-align:center">7</td><td style="text-align:center">7</td><td style="text-align:center">3</td><td style="text-align:center">1</td></tr></table></div></div></div><div class="tp">Nhóm chứa trung vị là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$[7; 9)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$[9; 11)$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$[13; 15)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$[11; 13)$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có $\dfrac{n}{2}=\dfrac{20}{2}=10$ nên nhóm $[9; 11)$ là nhóm chứa trung vị.</div></div></div><div class="question" id="q_P1_7" data-id="P1_7" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Kết quả của giới hạn $\lim\limits_{x\to 2^+}\dfrac{x-15}{x-2}$ là</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$-\infty$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$+\infty$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$-\dfrac{15}{2}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$1$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có $\lim\limits_{x\to 2^+}\dfrac{x-15}{x-2}=-\infty$ vì $\lim\limits_{x\to 2^+}(x-15)=-13$, $\lim\limits_{x\to 2^+}(x-2)=0$ và $(x-2)&gt;0$.</div></div></div><div class="question" id="q_P1_8" data-id="P1_8" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho hàm số $f(x) = \left\{\begin{aligned}&amp;\dfrac{\sqrt{x+1}-2}{x-3} &amp; \text{khi } x &gt; 3 \\&amp; mx+2 &amp; \text{khi } x \leq 3\end{aligned}\right.$. Tìm giá trị của tham số $m$ để hàm số $f(x)$ liên tục trên $\mathbb{R}$.</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$\dfrac{1} {12}$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$-\dfrac{7} {4}$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$\dfrac{1}{4}$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$-\dfrac{7}{12}$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta thấy hàm số liên tục trên khoảng $(-\infty;3)$ và $(3;+\infty)$. <br> Để hàm số liên tục trên $\mathbb{R}$ khi và chỉ khi hàm số liên tục tại $x = 3$. <br> Ta có $f(3) = \displaystyle \lim \limits_{x \rightarrow 3^-} f(x) = \displaystyle \lim \limits_{x \rightarrow 3^-} (mx+2) = 3m+2$;<br> Mà $\displaystyle \lim \limits_{x \rightarrow 3^+} f(x) = \displaystyle \lim \limits_{x \rightarrow 3^+} \dfrac{\sqrt{x+1}-2}{x-3} = \displaystyle \lim \limits_{x \rightarrow 3^+} \dfrac{(x-3)}{(x-3).(\sqrt{x+1}+2)} = \displaystyle \lim \limits_{x \rightarrow 3^+} \dfrac{1}{\sqrt{x+1}+2} = \dfrac{1}{4}$. <br> Do đó để hàm số liên tục tại $x = 3$ khi $f(3) = \displaystyle \lim \limits_{x \rightarrow 3^-} f(x) = \displaystyle \lim \limits_{x \rightarrow 3^-}f(x)$.<br> Hay $3m+2 = \dfrac{1}{4} \Leftrightarrow 3m = -\dfrac{7}{4} \Leftrightarrow m=-\dfrac{7}{12}$.</div></div></div><div class="question" id="q_P1_9" data-id="P1_9" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho tứ diện $ABCD$. Gọi hai điểm $M$, $N$ lần lượt là trung điểm của các cạnh $AB$, $AC$. Đường thẳng $MN$ song song với mặt phẳng nào sau đây?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">Mặt phẳng $(ABC)$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">Mặt phẳng $(BCD)$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">Mặt phẳng $(ACD)$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">Mặt phẳng $(ABD)$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Vì $M$, $N$ lần lượt là trung điểm của các cạnh $AB$, $AC$ nên $MN$ là đường trung bình của $\triangle ABC$ do đó $MN \parallel BC$.<br> Khi đó, ta có $\left\{\begin{aligned}&amp;MN \parallel BC \\&amp; BC \subset (BCD)\\&amp; MN \not\subset (BCD).\end{aligned}\right.$<br> Suy ra $MN \parallel (BCD)$.</div><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><!-- This file was generated by dvisvgm 3.4.3 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='116.312518pt' height='126.038894pt' viewBox='-69.011212 -69.011217 116.312518 126.038894'>
+<defs>
+<path id='g0-65' d='M1.474471-.948443C1.107846-.366625 .781071-.286924 .494147-.263014C.414446-.255044 .318804-.247073 .318804-.111582C.318804-.087671 .334745 0 .430386 0C.502117 0 .549938-.02391 1.107846-.02391C1.649813-.02391 1.833126 0 1.872976 0S2.032379 0 2.032379-.151432C2.032379-.255044 1.928767-.263014 1.888917-.263014C1.721544-.270984 1.554172-.334745 1.554172-.510087C1.554172-.629639 1.617933-.73325 1.769365-.964384L2.311333-1.841096H4.495143L4.662516-.494147C4.662516-.382565 4.519054-.263014 4.144458-.263014C4.024907-.263014 3.921295-.263014 3.921295-.111582C3.921295-.103611 3.929265 0 4.056787 0C4.136488 0 4.439352-.01594 4.511083-.02391H5.0132C5.730511-.02391 5.866002 0 5.929763 0C5.961644 0 6.089166 0 6.089166-.151432C6.089166-.263014 5.985554-.263014 5.858032-.263014C5.419676-.263014 5.411706-.334745 5.387796-.533998L4.758157-5.459527C4.734247-5.634869 4.726276-5.69066 4.590785-5.69066C4.447323-5.69066 4.399502-5.610959 4.351681-5.531258L1.474471-.948443ZM2.478705-2.10411L4.128518-4.726276L4.463263-2.10411H2.478705Z'/>
+<path id='g0-66' d='M1.346949-.629639C1.275218-.326775 1.259278-.263014 .669489-.263014C.518057-.263014 .422416-.263014 .422416-.111582C.422416 0 .526027 0 .661519 0H3.618431C4.933499 0 5.913823-.932503 5.913823-1.705604C5.913823-2.287422 5.411706-2.757659 4.614695-2.84533C5.539228-3.020672 6.336239-3.626401 6.336239-4.327771C6.336239-4.925529 5.754421-5.443587 4.750187-5.443587H1.968618C1.825156-5.443587 1.721544-5.443587 1.721544-5.292154C1.721544-5.180573 1.817186-5.180573 1.952677-5.180573C2.215691-5.180573 2.446824-5.180573 2.446824-5.053051C2.446824-5.021171 2.438854-5.0132 2.414944-4.909589L1.346949-.629639ZM2.590286-2.940971L3.076463-4.885679C3.148194-5.156663 3.156164-5.180573 3.482939-5.180573H4.630635C5.411706-5.180573 5.587049-4.670486 5.587049-4.343711C5.587049-3.666252 4.861768-2.940971 3.841594-2.940971H2.590286ZM2.040349-.263014C1.968618-.278954 1.944707-.278954 1.944707-.334745C1.944707-.398506 1.960648-.462267 1.976588-.510087L2.534496-2.717808H4.152428C4.893649-2.717808 5.140722-2.215691 5.140722-1.769365C5.140722-.988294 4.375592-.263014 3.419178-.263014H2.040349Z'/>
+<path id='g0-67' d='M6.344209-5.395766C6.352179-5.427646 6.36812-5.475467 6.36812-5.515318C6.36812-5.571108 6.320299-5.610959 6.264508-5.610959S6.184807-5.587049 6.121046-5.515318L5.563138-4.901619C5.491407-5.00523 5.068991-5.610959 4.136488-5.610959C2.287422-5.610959 .422416-3.897385 .422416-2.064259C.422416-.67746 1.474471 .167372 2.741719 .167372C3.785803 .167372 4.670486-.470237 5.100872-1.091905C5.363885-1.482441 5.467497-1.865006 5.467497-1.912827C5.467497-1.984558 5.419676-2.016438 5.347945-2.016438C5.252304-2.016438 5.236364-1.976588 5.212453-1.888917C4.877709-.789041 3.801743-.095641 2.84533-.095641C2.032379-.095641 1.179577-.573848 1.179577-1.793275C1.179577-2.048319 1.267248-3.379328 2.15193-4.375592C2.749689-5.045081 3.56264-5.347945 4.192279-5.347945C5.196513-5.347945 5.610959-4.542964 5.610959-3.785803C5.610959-3.674222 5.579078-3.52279 5.579078-3.427148C5.579078-3.323537 5.68269-3.323537 5.71457-3.323537C5.818182-3.323537 5.834122-3.355417 5.866002-3.498879L6.344209-5.395766Z'/>
+<path id='g0-68' d='M1.331009-.629639C1.259278-.326775 1.243337-.263014 .653549-.263014C.502117-.263014 .406476-.263014 .406476-.111582C.406476 0 .510087 0 .645579 0H3.387298C5.068991 0 6.742715-1.609963 6.742715-3.387298C6.742715-4.606725 5.929763-5.443587 4.742217-5.443587H1.952677C1.809215-5.443587 1.705604-5.443587 1.705604-5.292154C1.705604-5.180573 1.801245-5.180573 1.936737-5.180573C2.199751-5.180573 2.430884-5.180573 2.430884-5.053051C2.430884-5.021171 2.422914-5.0132 2.399004-4.909589L1.331009-.629639ZM3.092403-4.885679C3.164134-5.156663 3.172105-5.180573 3.498879-5.180573H4.463263C5.395766-5.180573 6.025405-4.646575 6.025405-3.674222C6.025405-3.411208 5.913823-2.11208 5.220423-1.219427C4.869738-.773101 4.184309-.263014 3.243836-.263014H2.056289C1.984558-.278954 1.960648-.278954 1.960648-.334745C1.960648-.398506 1.976588-.462267 1.992528-.510087L3.092403-4.885679Z'/>
+<path id='g0-77' d='M7.738979-4.798007C7.81868-5.108842 7.83462-5.180573 8.392528-5.180573C8.575841-5.180573 8.671482-5.180573 8.671482-5.332005C8.671482-5.443587 8.56787-5.443587 8.424408-5.443587H7.396264C7.181071-5.443587 7.157161-5.443587 7.053549-5.284184L4.048817-.73325L3.339477-5.228394C3.307597-5.427646 3.299626-5.443587 3.060523-5.443587H1.984558C1.841096-5.443587 1.737484-5.443587 1.737484-5.292154C1.737484-5.180573 1.841096-5.180573 1.968618-5.180573C2.231631-5.180573 2.462765-5.180573 2.462765-5.053051C2.462765-5.021171 2.454795-5.0132 2.430884-4.909589L1.41868-.852802C1.323039-.454296 1.115816-.278954 .581818-.263014C.533998-.263014 .438356-.255044 .438356-.111582C.438356-.063761 .478207 0 .557908 0C.589788 0 .773101-.02391 1.346949-.02391C1.976588-.02391 2.096139 0 2.16787 0C2.199751 0 2.319303 0 2.319303-.151432C2.319303-.247073 2.231631-.263014 2.175841-.263014C1.888917-.270984 1.649813-.318804 1.649813-.597758C1.649813-.637609 1.673724-.749191 1.673724-.757161L2.757659-5.084932H2.765629L3.53873-.215193C3.56264-.087671 3.57061 0 3.682192 0S3.849564-.087671 3.897385-.159402L7.173101-5.148692L7.181071-5.140722L6.057285-.629639C5.985554-.326775 5.969614-.263014 5.379826-.263014C5.228394-.263014 5.132752-.263014 5.132752-.111582C5.132752-.079701 5.156663 0 5.260274 0S5.602989-.01594 5.71457-.02391H6.224658C6.965878-.02391 7.157161 0 7.212951 0C7.260772 0 7.372354 0 7.372354-.151432C7.372354-.263014 7.268742-.263014 7.13325-.263014C7.10934-.263014 6.965878-.263014 6.830386-.278954C6.663014-.294894 6.647073-.318804 6.647073-.390535C6.647073-.430386 6.663014-.478207 6.670984-.518057L7.738979-4.798007Z'/>
+<path id='g0-78' d='M6.312329-4.574844C6.40797-4.96538 6.583313-5.156663 7.157161-5.180573C7.236862-5.180573 7.300623-5.228394 7.300623-5.332005C7.300623-5.379826 7.260772-5.443587 7.181071-5.443587C7.12528-5.443587 6.973848-5.419676 6.38406-5.419676C5.746451-5.419676 5.642839-5.443587 5.571108-5.443587C5.443587-5.443587 5.419676-5.355915 5.419676-5.292154C5.419676-5.188543 5.523288-5.180573 5.595019-5.180573C6.081196-5.164633 6.081196-4.94944 6.081196-4.837858C6.081196-4.798007 6.081196-4.758157 6.049315-4.630635L5.172603-1.139726L3.251806-5.300125C3.188045-5.443587 3.172105-5.443587 2.980822-5.443587H1.944707C1.801245-5.443587 1.697634-5.443587 1.697634-5.292154C1.697634-5.180573 1.793275-5.180573 1.960648-5.180573C2.024408-5.180573 2.263512-5.180573 2.446824-5.132752L1.378829-.852802C1.283188-.454296 1.075965-.278954 .541968-.263014C.494147-.263014 .398506-.255044 .398506-.111582C.398506-.063761 .438356 0 .518057 0C.549938 0 .73325-.02391 1.307098-.02391C1.936737-.02391 2.056289 0 2.12802 0C2.1599 0 2.279452 0 2.279452-.151432C2.279452-.247073 2.191781-.263014 2.13599-.263014C1.849066-.270984 1.609963-.318804 1.609963-.597758C1.609963-.637609 1.633873-.749191 1.633873-.757161L2.677958-4.917559H2.685928L4.901619-.143462C4.95741-.01594 4.96538 0 5.053051 0C5.164633 0 5.172603-.03188 5.204483-.167372L6.312329-4.574844Z'/>
+</defs>
+<g id='page1'>
+<g stroke-miterlimit='10' transform='translate(-56.164216,12.150161)scale(0.996264,-0.996264)'>
+<g fill='#000' stroke='#000'>
+<g stroke-width='0.4'>
+<g stroke-linejoin='round'>
+<g stroke-linecap='round'>
+<g stroke-dasharray='3.0,3.0' stroke-dashoffset='0.0'>
+<path d='M0 0H91.04945M22.76242 34.14365H68.28731' fill='none'/>
+</g>
+<path d='M34.14352-31.86716L45.52472 68.28708L0 0L34.14352-31.86716L91.04945 0L45.52472 68.28708' fill='none'/>
+<path d='M46.32472 68.28708C46.32472 68.72891 45.96655 69.08708 45.52472 69.08708S44.72472 68.72891 44.72472 68.28708S45.08289 67.48708 45.52472 67.48708S46.32472 67.84525 46.32472 68.28708ZM45.52472 68.28708' stroke='none'/>
+<g transform='translate(42.34134,72.66693)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.164216,12.150161)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.164216' y='12.150161' xlink:href='#g0-65'/>
+</g>
+</g>
+</g>
+</g>
+<path d='M.8 0C.8 .44183 .44183 .8 0 .8S-.8 .44183-.8 0S-.44183-.8 0-.8S.8-.44183 .8 0ZM0 0' stroke='none'/>
+<g transform='translate(-9.56302,-6.2899)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.164216,12.150161)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.164216' y='12.150161' xlink:href='#g0-66'/>
+</g>
+</g>
+</g>
+</g>
+<path d='M91.84946 0C91.84946 .44183 91.49129 .8 91.04945 .8C90.60762 .8 90.24945 .44183 90.24945 0S90.60762-.8 91.04945-.8C91.49129-.8 91.84946-.44183 91.84946 0ZM91.04945 0' stroke='none'/>
+<g transform='translate(93.89795,-6.2899)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.164216,12.150161)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.164216' y='12.150161' xlink:href='#g0-67'/>
+</g>
+</g>
+</g>
+</g>
+<path d='M34.94353-31.86716C34.94353-31.42532 34.58536-31.06715 34.14352-31.06715C33.70169-31.06715 33.34352-31.42532 33.34352-31.86716C33.34352-32.30899 33.70169-32.66716 34.14352-32.66716C34.58536-32.66716 34.94353-32.30899 34.94353-31.86716ZM34.14352-31.86716' stroke='none'/>
+<g transform='translate(30.53876,-41.71365)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.164216,12.150161)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.164216' y='12.150161' xlink:href='#g0-68'/>
+</g>
+</g>
+</g>
+</g>
+<path d='M23.56242 34.14365C23.56242 34.58548 23.20425 34.94365 22.76242 34.94365S21.96242 34.58548 21.96242 34.14365C21.96242 33.70181 22.32059 33.34364 22.76242 33.34364S23.56242 33.70181 23.56242 34.14365ZM22.76242 34.14365' stroke='none'/>
+<g transform='translate(12.09453,34.9669)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.164216,12.150161)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.164216' y='12.150161' xlink:href='#g0-77'/>
+</g>
+</g>
+</g>
+</g>
+<path d='M69.08731 34.14365C69.08731 34.58548 68.72914 34.94365 68.28731 34.94365C67.84547 34.94365 67.4873 34.58548 67.4873 34.14365C67.4873 33.70181 67.84547 33.34364 68.28731 33.34364C68.72914 33.34364 69.08731 33.70181 69.08731 34.14365ZM68.28731 34.14365' stroke='none'/>
+<g transform='translate(70.64816,34.9669)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.164216,12.150161)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.164216' y='12.150161' xlink:href='#g0-78'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg></div></div></div></div></div><div class="question" id="q_P1_10" data-id="P1_10" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Trong các mệnh đề sau, mệnh đề nào đúng? Trong không gian:</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">Hai đường thẳng không có điểm chung thì chéo nhau</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">Hai đường thẳng chéo nhau khi chúng không đồng phẳng</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">Hai đường thẳng không song song, không cắt nhau thì chéo nhau</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">Hai đường thẳng không có điểm chung thì chéo nhau</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có hai đường thẳng chéo nhau khi chúng không đồng phẳng.</div></div></div><div class="question" id="q_P1_11" data-id="P1_11" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho hình chóp $S.ABCD$ có đáy là hình thang, $AB\parallel CD$ và $AB=2CD$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SB$. Khẳng định nào sau đây đúng?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$AB\parallel MC$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$MD\parallel NC$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$MN\parallel AC$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$MC\parallel ND$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có $MN$ là đường trung bình của tam giác $SAB$ nên $MN=\dfrac{AB}{2} = CD$ và $MN\parallel AB\parallel CD$.<br> Do đó tứ giác $MNCD$ là hình bình hành. Vậy $MD\parallel NC$.</div><div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><!-- This file was generated by dvisvgm 3.4.3 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='160.174127pt' height='159.281793pt' viewBox='-69.011212 -69.011208 160.174127 159.281793'>
+<defs>
+<path id='g0-65' d='M1.474471-.948443C1.107846-.366625 .781071-.286924 .494147-.263014C.414446-.255044 .318804-.247073 .318804-.111582C.318804-.087671 .334745 0 .430386 0C.502117 0 .549938-.02391 1.107846-.02391C1.649813-.02391 1.833126 0 1.872976 0S2.032379 0 2.032379-.151432C2.032379-.255044 1.928767-.263014 1.888917-.263014C1.721544-.270984 1.554172-.334745 1.554172-.510087C1.554172-.629639 1.617933-.73325 1.769365-.964384L2.311333-1.841096H4.495143L4.662516-.494147C4.662516-.382565 4.519054-.263014 4.144458-.263014C4.024907-.263014 3.921295-.263014 3.921295-.111582C3.921295-.103611 3.929265 0 4.056787 0C4.136488 0 4.439352-.01594 4.511083-.02391H5.0132C5.730511-.02391 5.866002 0 5.929763 0C5.961644 0 6.089166 0 6.089166-.151432C6.089166-.263014 5.985554-.263014 5.858032-.263014C5.419676-.263014 5.411706-.334745 5.387796-.533998L4.758157-5.459527C4.734247-5.634869 4.726276-5.69066 4.590785-5.69066C4.447323-5.69066 4.399502-5.610959 4.351681-5.531258L1.474471-.948443ZM2.478705-2.10411L4.128518-4.726276L4.463263-2.10411H2.478705Z'/>
+<path id='g0-66' d='M1.346949-.629639C1.275218-.326775 1.259278-.263014 .669489-.263014C.518057-.263014 .422416-.263014 .422416-.111582C.422416 0 .526027 0 .661519 0H3.618431C4.933499 0 5.913823-.932503 5.913823-1.705604C5.913823-2.287422 5.411706-2.757659 4.614695-2.84533C5.539228-3.020672 6.336239-3.626401 6.336239-4.327771C6.336239-4.925529 5.754421-5.443587 4.750187-5.443587H1.968618C1.825156-5.443587 1.721544-5.443587 1.721544-5.292154C1.721544-5.180573 1.817186-5.180573 1.952677-5.180573C2.215691-5.180573 2.446824-5.180573 2.446824-5.053051C2.446824-5.021171 2.438854-5.0132 2.414944-4.909589L1.346949-.629639ZM2.590286-2.940971L3.076463-4.885679C3.148194-5.156663 3.156164-5.180573 3.482939-5.180573H4.630635C5.411706-5.180573 5.587049-4.670486 5.587049-4.343711C5.587049-3.666252 4.861768-2.940971 3.841594-2.940971H2.590286ZM2.040349-.263014C1.968618-.278954 1.944707-.278954 1.944707-.334745C1.944707-.398506 1.960648-.462267 1.976588-.510087L2.534496-2.717808H4.152428C4.893649-2.717808 5.140722-2.215691 5.140722-1.769365C5.140722-.988294 4.375592-.263014 3.419178-.263014H2.040349Z'/>
+<path id='g0-67' d='M6.344209-5.395766C6.352179-5.427646 6.36812-5.475467 6.36812-5.515318C6.36812-5.571108 6.320299-5.610959 6.264508-5.610959S6.184807-5.587049 6.121046-5.515318L5.563138-4.901619C5.491407-5.00523 5.068991-5.610959 4.136488-5.610959C2.287422-5.610959 .422416-3.897385 .422416-2.064259C.422416-.67746 1.474471 .167372 2.741719 .167372C3.785803 .167372 4.670486-.470237 5.100872-1.091905C5.363885-1.482441 5.467497-1.865006 5.467497-1.912827C5.467497-1.984558 5.419676-2.016438 5.347945-2.016438C5.252304-2.016438 5.236364-1.976588 5.212453-1.888917C4.877709-.789041 3.801743-.095641 2.84533-.095641C2.032379-.095641 1.179577-.573848 1.179577-1.793275C1.179577-2.048319 1.267248-3.379328 2.15193-4.375592C2.749689-5.045081 3.56264-5.347945 4.192279-5.347945C5.196513-5.347945 5.610959-4.542964 5.610959-3.785803C5.610959-3.674222 5.579078-3.52279 5.579078-3.427148C5.579078-3.323537 5.68269-3.323537 5.71457-3.323537C5.818182-3.323537 5.834122-3.355417 5.866002-3.498879L6.344209-5.395766Z'/>
+<path id='g0-68' d='M1.331009-.629639C1.259278-.326775 1.243337-.263014 .653549-.263014C.502117-.263014 .406476-.263014 .406476-.111582C.406476 0 .510087 0 .645579 0H3.387298C5.068991 0 6.742715-1.609963 6.742715-3.387298C6.742715-4.606725 5.929763-5.443587 4.742217-5.443587H1.952677C1.809215-5.443587 1.705604-5.443587 1.705604-5.292154C1.705604-5.180573 1.801245-5.180573 1.936737-5.180573C2.199751-5.180573 2.430884-5.180573 2.430884-5.053051C2.430884-5.021171 2.422914-5.0132 2.399004-4.909589L1.331009-.629639ZM3.092403-4.885679C3.164134-5.156663 3.172105-5.180573 3.498879-5.180573H4.463263C5.395766-5.180573 6.025405-4.646575 6.025405-3.674222C6.025405-3.411208 5.913823-2.11208 5.220423-1.219427C4.869738-.773101 4.184309-.263014 3.243836-.263014H2.056289C1.984558-.278954 1.960648-.278954 1.960648-.334745C1.960648-.398506 1.976588-.462267 1.992528-.510087L3.092403-4.885679Z'/>
+<path id='g0-77' d='M7.738979-4.798007C7.81868-5.108842 7.83462-5.180573 8.392528-5.180573C8.575841-5.180573 8.671482-5.180573 8.671482-5.332005C8.671482-5.443587 8.56787-5.443587 8.424408-5.443587H7.396264C7.181071-5.443587 7.157161-5.443587 7.053549-5.284184L4.048817-.73325L3.339477-5.228394C3.307597-5.427646 3.299626-5.443587 3.060523-5.443587H1.984558C1.841096-5.443587 1.737484-5.443587 1.737484-5.292154C1.737484-5.180573 1.841096-5.180573 1.968618-5.180573C2.231631-5.180573 2.462765-5.180573 2.462765-5.053051C2.462765-5.021171 2.454795-5.0132 2.430884-4.909589L1.41868-.852802C1.323039-.454296 1.115816-.278954 .581818-.263014C.533998-.263014 .438356-.255044 .438356-.111582C.438356-.063761 .478207 0 .557908 0C.589788 0 .773101-.02391 1.346949-.02391C1.976588-.02391 2.096139 0 2.16787 0C2.199751 0 2.319303 0 2.319303-.151432C2.319303-.247073 2.231631-.263014 2.175841-.263014C1.888917-.270984 1.649813-.318804 1.649813-.597758C1.649813-.637609 1.673724-.749191 1.673724-.757161L2.757659-5.084932H2.765629L3.53873-.215193C3.56264-.087671 3.57061 0 3.682192 0S3.849564-.087671 3.897385-.159402L7.173101-5.148692L7.181071-5.140722L6.057285-.629639C5.985554-.326775 5.969614-.263014 5.379826-.263014C5.228394-.263014 5.132752-.263014 5.132752-.111582C5.132752-.079701 5.156663 0 5.260274 0S5.602989-.01594 5.71457-.02391H6.224658C6.965878-.02391 7.157161 0 7.212951 0C7.260772 0 7.372354 0 7.372354-.151432C7.372354-.263014 7.268742-.263014 7.13325-.263014C7.10934-.263014 6.965878-.263014 6.830386-.278954C6.663014-.294894 6.647073-.318804 6.647073-.390535C6.647073-.430386 6.663014-.478207 6.670984-.518057L7.738979-4.798007Z'/>
+<path id='g0-78' d='M6.312329-4.574844C6.40797-4.96538 6.583313-5.156663 7.157161-5.180573C7.236862-5.180573 7.300623-5.228394 7.300623-5.332005C7.300623-5.379826 7.260772-5.443587 7.181071-5.443587C7.12528-5.443587 6.973848-5.419676 6.38406-5.419676C5.746451-5.419676 5.642839-5.443587 5.571108-5.443587C5.443587-5.443587 5.419676-5.355915 5.419676-5.292154C5.419676-5.188543 5.523288-5.180573 5.595019-5.180573C6.081196-5.164633 6.081196-4.94944 6.081196-4.837858C6.081196-4.798007 6.081196-4.758157 6.049315-4.630635L5.172603-1.139726L3.251806-5.300125C3.188045-5.443587 3.172105-5.443587 2.980822-5.443587H1.944707C1.801245-5.443587 1.697634-5.443587 1.697634-5.292154C1.697634-5.180573 1.793275-5.180573 1.960648-5.180573C2.024408-5.180573 2.263512-5.180573 2.446824-5.132752L1.378829-.852802C1.283188-.454296 1.075965-.278954 .541968-.263014C.494147-.263014 .398506-.255044 .398506-.111582C.398506-.063761 .438356 0 .518057 0C.549938 0 .73325-.02391 1.307098-.02391C1.936737-.02391 2.056289 0 2.12802 0C2.1599 0 2.279452 0 2.279452-.151432C2.279452-.247073 2.191781-.263014 2.13599-.263014C1.849066-.270984 1.609963-.318804 1.609963-.597758C1.609963-.637609 1.633873-.749191 1.633873-.757161L2.677958-4.917559H2.685928L4.901619-.143462C4.95741-.01594 4.96538 0 5.053051 0C5.164633 0 5.172603-.03188 5.204483-.167372L6.312329-4.574844Z'/>
+<path id='g0-83' d='M5.347945-5.395766C5.355915-5.427646 5.371856-5.475467 5.371856-5.515318C5.371856-5.571108 5.324035-5.610959 5.268244-5.610959S5.196513-5.595019 5.108842-5.499377C5.021171-5.395766 4.813948-5.140722 4.726276-5.045081C4.415442-5.499377 3.913325-5.610959 3.506849-5.610959C2.399004-5.610959 1.45056-4.678456 1.45056-3.769863C1.45056-3.307597 1.697634-3.036613 1.737484-2.980822C2.000498-2.701868 2.231631-2.638107 2.805479-2.502615C3.084433-2.430884 3.100374-2.430884 3.331507-2.375093S4.072727-2.191781 4.072727-1.530262C4.072727-.836862 3.387298-.095641 2.550436-.095641C2.032379-.095641 1.083935-.255044 1.083935-1.243337C1.083935-1.267248 1.083935-1.43462 1.131756-1.625903L1.139726-1.705604C1.139726-1.801245 1.052055-1.809215 1.020174-1.809215C.916563-1.809215 .908593-1.777335 .868742-1.594022L.541968-.294894C.510087-.175342 .454296 .039851 .454296 .063761C.454296 .127522 .502117 .167372 .557908 .167372S.621669 .159402 .70934 .055791L1.091905-.390535C1.275218-.151432 1.729514 .167372 2.534496 .167372C3.690162 .167372 4.638605-.876712 4.638605-1.833126C4.638605-2.199751 4.519054-2.486675 4.303861-2.709838C4.064757-2.972852 3.801743-3.036613 3.427148-3.132254C3.196015-3.188045 2.885181-3.259776 2.701868-3.307597C2.462765-3.363387 2.016438-3.52279 2.016438-4.080697C2.016438-4.702366 2.685928-5.371856 3.498879-5.371856C4.216189-5.371856 4.710336-4.99726 4.710336-4.136488C4.710336-3.945205 4.678456-3.777833 4.678456-3.745953C4.678456-3.650311 4.750187-3.634371 4.805978-3.634371C4.901619-3.634371 4.909589-3.666252 4.941469-3.793773L5.347945-5.395766Z'/>
+</defs>
+<g id='page1'>
+<g stroke-miterlimit='10' transform='translate(-58.205937,34.469373)scale(0.996264,-0.996264)'>
+<g fill='#000' stroke='#000'>
+<g stroke-width='0.4'>
+<g stroke-linejoin='round'>
+<g stroke-linecap='round'>
+<g fill='#000'>
+<path d='M.8 0C.8 .44183 .44183 .8 0 .8S-.8 .44183-.8 0S-.44183-.8 0-.8S.8-.44183 .8 0ZM-5.63336-5.63336'/>
+<g transform='matrix(0.8,0.0,0.0,0.8,-8.18007,-7.82002)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-58.205937,34.469373)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-58.205937' y='34.469373' xlink:href='#g0-65'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M137.37369 0C137.37369 .44183 137.01552 .8 136.57368 .8C136.13185 .8 135.77368 .44183 135.77368 0S136.13185-.8 136.57368-.8C137.01552-.8 137.37369-.44183 137.37369 0ZM144.54099 0'/>
+<g transform='matrix(0.8,0.0,0.0,0.8,141.81873,-2.18666)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-58.205937,34.469373)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-58.205937' y='34.469373' xlink:href='#g0-66'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M91.84912-45.52455C91.84912-45.08272 91.49095-44.72455 91.04912-44.72455C90.60728-44.72455 90.24911-45.08272 90.24911-45.52455S90.60728-46.32455 91.04912-46.32455C91.49095-46.32455 91.84912-45.96638 91.84912-45.52455ZM96.68282-51.15808'/>
+<g transform='matrix(0.8,0.0,0.0,0.8,94.03345,-53.34474)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-58.205937,34.469373)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-58.205937' y='34.469373' xlink:href='#g0-67'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M23.56227-45.52455C23.56227-45.08272 23.2041-44.72455 22.76227-44.72455C22.32043-44.72455 21.96227-45.08272 21.96227-45.52455S22.32043-46.32455 22.76227-46.32455C23.2041-46.32455 23.56227-45.96638 23.56227-45.52455ZM17.12898-51.15808'/>
+<g transform='matrix(0.8,0.0,0.0,0.8,14.24516,-53.34474)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-58.205937,34.469373)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-58.205937' y='34.469373' xlink:href='#g0-68'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M46.32455 91.04912C46.32455 91.49095 45.96638 91.84912 45.52455 91.84912S44.72455 91.49095 44.72455 91.04912C44.72455 90.60728 45.08272 90.24911 45.52455 90.24911S46.32455 90.60728 46.32455 91.04912ZM45.52472 99.01624'/>
+<g transform='matrix(0.8,0.0,0.0,0.8,43.27803,96.82957)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-58.205937,34.469373)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-58.205937' y='34.469373' xlink:href='#g0-83'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M23.56227 45.52455C23.56227 45.96638 23.2041 46.32455 22.76227 46.32455C22.32043 46.32455 21.96227 45.96638 21.96227 45.52455S22.32043 44.72455 22.76227 44.72455C23.2041 44.72455 23.56227 45.08272 23.56227 45.52455ZM17.12898 51.15808'/>
+<g transform='matrix(0.8,0.0,0.0,0.8,13.52283,48.97142)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-58.205937,34.469373)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-58.205937' y='34.469373' xlink:href='#g0-77'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M91.84912 45.52455C91.84912 45.96638 91.49095 46.32455 91.04912 46.32455C90.60728 46.32455 90.24911 45.96638 90.24911 45.52455S90.60728 44.72455 91.04912 44.72455C91.49095 44.72455 91.84912 45.08272 91.84912 45.52455ZM96.68282 51.15808'/>
+<g transform='matrix(0.8,0.0,0.0,0.8,93.64334,48.97142)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-58.205937,34.469373)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-58.205937' y='34.469373' xlink:href='#g0-78'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<path d='M22.76234 45.52472V-45.52472L45.52472 91.04945L0 0L22.76234-45.52472H91.04945L136.57419 0L45.52472 91.04945L91.04945-45.52472V45.52472' fill='none'/>
+<g stroke-dasharray='3.0,3.0' stroke-dashoffset='0.0'>
+<path d='M0 0H136.57419M22.76234 45.52472H91.04945' fill='none'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg></div></div></div></div></div><div class="question" id="q_P1_12" data-id="P1_12" data-kind="mc" data-part="1"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Hình lăng trụ tam giác có tất cả bao nhiêu mặt?</div></div><div class="opts"><div class="opt" tabindex="0" role="button" data-k="A"><span class="lab"></span><div class="ob">$3$</div></div><div class="opt" tabindex="0" role="button" data-k="B"><span class="lab"></span><div class="ob">$9$</div></div><div class="opt" tabindex="0" role="button" data-k="C"><span class="lab"></span><div class="ob">$5$</div></div><div class="opt" tabindex="0" role="button" data-k="D"><span class="lab"></span><div class="ob">$6$</div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <div class="center"><div class="tp"><div class="table-responsive figure" style="text-align:center;margin:10px 0"><!-- This file was generated by dvisvgm 3.4.3 -->
+<svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='171.265534pt' height='161.094217pt' viewBox='-69.011212 -69.011214 171.265534 161.094217'>
+<defs>
+<path id='g0-48' d='M1.876961-2.809465C1.918804-2.899128 1.93076-2.964882 1.93076-3.000747C1.93076-3.186052 1.763387-3.341469 1.566127-3.341469C1.327024-3.341469 1.255293-3.132254 1.231382-3.048568L.394521-.490162C.382565-.454296 .364633-.406476 .364633-.382565C.364633-.280946 .603736-.233126 .609714-.233126C.663512-.233126 .687422-.286924 .711333-.334745L1.876961-2.809465Z'/>
+<path id='g1-65' d='M1.474471-.948443C1.107846-.366625 .781071-.286924 .494147-.263014C.414446-.255044 .318804-.247073 .318804-.111582C.318804-.087671 .334745 0 .430386 0C.502117 0 .549938-.02391 1.107846-.02391C1.649813-.02391 1.833126 0 1.872976 0S2.032379 0 2.032379-.151432C2.032379-.255044 1.928767-.263014 1.888917-.263014C1.721544-.270984 1.554172-.334745 1.554172-.510087C1.554172-.629639 1.617933-.73325 1.769365-.964384L2.311333-1.841096H4.495143L4.662516-.494147C4.662516-.382565 4.519054-.263014 4.144458-.263014C4.024907-.263014 3.921295-.263014 3.921295-.111582C3.921295-.103611 3.929265 0 4.056787 0C4.136488 0 4.439352-.01594 4.511083-.02391H5.0132C5.730511-.02391 5.866002 0 5.929763 0C5.961644 0 6.089166 0 6.089166-.151432C6.089166-.263014 5.985554-.263014 5.858032-.263014C5.419676-.263014 5.411706-.334745 5.387796-.533998L4.758157-5.459527C4.734247-5.634869 4.726276-5.69066 4.590785-5.69066C4.447323-5.69066 4.399502-5.610959 4.351681-5.531258L1.474471-.948443ZM2.478705-2.10411L4.128518-4.726276L4.463263-2.10411H2.478705Z'/>
+<path id='g1-66' d='M1.346949-.629639C1.275218-.326775 1.259278-.263014 .669489-.263014C.518057-.263014 .422416-.263014 .422416-.111582C.422416 0 .526027 0 .661519 0H3.618431C4.933499 0 5.913823-.932503 5.913823-1.705604C5.913823-2.287422 5.411706-2.757659 4.614695-2.84533C5.539228-3.020672 6.336239-3.626401 6.336239-4.327771C6.336239-4.925529 5.754421-5.443587 4.750187-5.443587H1.968618C1.825156-5.443587 1.721544-5.443587 1.721544-5.292154C1.721544-5.180573 1.817186-5.180573 1.952677-5.180573C2.215691-5.180573 2.446824-5.180573 2.446824-5.053051C2.446824-5.021171 2.438854-5.0132 2.414944-4.909589L1.346949-.629639ZM2.590286-2.940971L3.076463-4.885679C3.148194-5.156663 3.156164-5.180573 3.482939-5.180573H4.630635C5.411706-5.180573 5.587049-4.670486 5.587049-4.343711C5.587049-3.666252 4.861768-2.940971 3.841594-2.940971H2.590286ZM2.040349-.263014C1.968618-.278954 1.944707-.278954 1.944707-.334745C1.944707-.398506 1.960648-.462267 1.976588-.510087L2.534496-2.717808H4.152428C4.893649-2.717808 5.140722-2.215691 5.140722-1.769365C5.140722-.988294 4.375592-.263014 3.419178-.263014H2.040349Z'/>
+<path id='g1-67' d='M6.344209-5.395766C6.352179-5.427646 6.36812-5.475467 6.36812-5.515318C6.36812-5.571108 6.320299-5.610959 6.264508-5.610959S6.184807-5.587049 6.121046-5.515318L5.563138-4.901619C5.491407-5.00523 5.068991-5.610959 4.136488-5.610959C2.287422-5.610959 .422416-3.897385 .422416-2.064259C.422416-.67746 1.474471 .167372 2.741719 .167372C3.785803 .167372 4.670486-.470237 5.100872-1.091905C5.363885-1.482441 5.467497-1.865006 5.467497-1.912827C5.467497-1.984558 5.419676-2.016438 5.347945-2.016438C5.252304-2.016438 5.236364-1.976588 5.212453-1.888917C4.877709-.789041 3.801743-.095641 2.84533-.095641C2.032379-.095641 1.179577-.573848 1.179577-1.793275C1.179577-2.048319 1.267248-3.379328 2.15193-4.375592C2.749689-5.045081 3.56264-5.347945 4.192279-5.347945C5.196513-5.347945 5.610959-4.542964 5.610959-3.785803C5.610959-3.674222 5.579078-3.52279 5.579078-3.427148C5.579078-3.323537 5.68269-3.323537 5.71457-3.323537C5.818182-3.323537 5.834122-3.355417 5.866002-3.498879L6.344209-5.395766Z'/>
+</defs>
+<g id='page1'>
+<g stroke-miterlimit='10' transform='translate(-56.506834,41.094553)scale(0.996264,-0.996264)'>
+<g fill='#000' stroke='#000'>
+<g stroke-width='0.4'>
+<g stroke-linejoin='round'>
+<g stroke-linecap='round'>
+<path d='M0 0L43.5917-36.57837L128.03734 0M17.29236 98.07243L60.88406 61.49406L145.3297 98.07243ZM0 0L17.29236 98.07243M43.5917-36.57837L60.88406 61.49406M128.03734 0L145.3297 98.07243' fill='none'/>
+<g stroke-dasharray='3.0,3.0' stroke-dashoffset='0.0'>
+<g stroke-width='0.8'>
+<path d='M0 0H128.03734' fill='none'/>
+</g>
+</g>
+<g fill='#000'>
+<path d='M1 0C1 .55229 .55229 1 0 1S-1 .55229-1 0S-.55229-1 0-1S1-.55229 1 0ZM-6.03574-6.03574'/>
+<g transform='translate(-9.21912,-8.76906)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.506834,41.094553)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.506834' y='41.094553' xlink:href='#g1-65'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M44.5917-36.57837C44.5917-36.02608 44.144-35.57837 43.5917-35.57837C43.03941-35.57837 42.5917-36.02608 42.5917-36.57837S43.03941-37.57837 43.5917-37.57837C44.144-37.57837 44.5917-37.13066 44.5917-36.57837ZM43.5917-45.11418'/>
+<g transform='translate(40.18889,-47.8475)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.506834,41.094553)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.506834' y='41.094553' xlink:href='#g1-66'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M129.03734 0C129.03734 .55229 128.58963 1 128.03734 1S127.03734 .55229 127.03734 0S127.48505-1 128.03734-1S129.03734-.55229 129.03734 0ZM134.07307-6.03574'/>
+<g transform='translate(130.76137,-8.76906)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.506834,41.094553)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.506834' y='41.094553' xlink:href='#g1-67'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M18.29236 98.07243C18.29236 98.62473 17.84465 99.07243 17.29236 99.07243S16.29236 98.62473 16.29236 98.07243C16.29236 97.52014 16.74007 97.07243 17.29236 97.07243S18.29236 97.52014 18.29236 98.07243ZM11.25662 104.10817'/>
+<g transform='translate(6.72603,101.02983)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.506834,41.094553)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.506834' y='41.094553' xlink:href='#g1-65'/>
+<use x='-50.16386' y='38.281767' xlink:href='#g0-48'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M61.88406 61.49406C61.88406 62.04636 61.43636 62.49406 60.88406 62.49406C60.33177 62.49406 59.88406 62.04636 59.88406 61.49406C59.88406 60.94177 60.33177 60.49406 60.88406 60.49406C61.43636 60.49406 61.88406 60.94177 61.88406 61.49406ZM66.9198 55.45833'/>
+<g transform='translate(62.16977,52.37999)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.506834,41.094553)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.506834' y='41.094553' xlink:href='#g1-66'/>
+<use x='-49.726626' y='38.281767' xlink:href='#g0-48'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g fill='#000'>
+<path d='M146.3297 98.07243C146.3297 98.62473 145.88199 99.07243 145.3297 99.07243C144.7774 99.07243 144.3297 98.62473 144.3297 98.07243C144.3297 97.52014 144.7774 97.07243 145.3297 97.07243C145.88199 97.07243 146.3297 97.52014 146.3297 98.07243ZM151.36543 104.10817'/>
+<g transform='translate(146.70651,101.02983)'>
+<g stroke='none' transform='scale(-1.00375,1.00375)translate(-56.506834,41.094553)scale(-1,-1)'>
+<g fill='#000'>
+<g stroke='none'>
+<use x='-56.506834' y='41.094553' xlink:href='#g1-67'/>
+<use x='-49.908166' y='38.281767' xlink:href='#g0-48'/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg></div></div></div></div></div></div></div></section>
+<section class="part" data-part="2"><h3 class="parttitle">PHẦN 2. Câu trắc nghiệm đúng sai</h3><div class="qlist"><div class="question" id="q_P2_1" data-id="P2_1" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho $\sin x=\dfrac{1}{3}$, $\left(\dfrac{\pi}{2} &lt; x &lt; \pi\right)$. Khi đó</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $\cos x &lt; 0$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> $\cos x=-\dfrac{2\sqrt{2}}{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> $\cos 2x=-\dfrac{7}{9}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> $\sin \left(x-\dfrac{\pi}{3}\right)=\dfrac{1+2\sqrt{6}}{6}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-a"><li>Ta có $\dfrac{\pi}{2} &lt; x &lt; \pi$ suy ra $\cos x&lt;0$; $\tan x&lt;0$ và $\cot x&lt;0$.</li><li>Ta có $\dfrac{\pi}{2} &lt; x &lt; \pi$ suy ra $\cos x&lt;0$.<br> Do đó $\cos x=-\sqrt{1-\sin^2x}=-\sqrt{1-\left(\dfrac{1}{3}\right)^2}=-\dfrac{2\sqrt{2}}{3}$.</li><li>Ta có $\cos 2x=1-2\sin^2x=1-2\cdot\left(\dfrac{1}{3}\right)^2=\dfrac{7}{9}$.</li><li>Ta có \begin{align*} \sin \left(x-\dfrac{\pi}{3}\right)&=&\sin x\cos\dfrac{\pi}{3}-\cos x\sin\dfrac{\pi}{3}\\ &=&\dfrac{1}{3}\cdot\dfrac{1}{2}+\dfrac{2\sqrt{2}}{3}\cdot\dfrac{\sqrt{3}}{2}\\ &=&\dfrac{1+2\sqrt{6}}{6}. \end{align*}</li></ol></div></div></div><div class="question" id="q_P2_2" data-id="P2_2" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Nhà hát lớn ở một thành phố có $20$ hàng ghế dành cho khán giả. Hàng thứ nhất có $20$ ghế, hàng thứ hai có $21$ ghế, hàng thứ ba có $22$ ghế,...Cứ thế, số ghế ở hàng sau nhiều hơn số ghế ở hàng ngay trước là $1$ ghế. Trong một buổi hòa nhạc, ban tổ chức đã bán hết số vé phát ra và số tiền bán vé thu được là $177\;000\;000$ đồng.</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Sai"><div class="tfc"><b>a.</b> Số ghế ở mỗi hàng lập thành một cấp số cộng có $u_1=20$ và công sai $d=2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Đúng"><div class="tfc"><b>b.</b> Hàng ghế thứ năm có $24$ ghế</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Tổng số ghế trong nhà hát nhiều hơn $600$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Giá tiền của mỗi vé bán ra là $300\;000$ đồng (biết số vé bán ra bằng số ghế dành cho khán giả của nhà hát và các vé là đồng giá)</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-a"><li><b>Sai.</b> Vì số ghế ở hàng sau nhiều hơn số ghế ở hàng ngay trước là $1$ ghế nên số ghế ở mỗi hàng lập thành một cấp số cộng có $u_1=20$ và công sai $d=1$.</li><li><b>Đúng.</b> Số ghế ở hàng thứ năm là $u_5=u_1+4d=20+4 \cdot1 =24$ ghế.</li><li><b>Sai.</b> Vì nhà hát có $20$ hàng ghế nên tổng số ghế trong nhà hát là $$S_{20}=\dfrac{20}{2} \left(2 \cdot 20+ (20-1) \cdot 1\right)=590$$ Vậy nhà hát có $590$ ghế.</li><li><b>Đúng.</b> Vì số tiền bán vé là $177\;000\;000$ đồng và nhà hát có $590$ ghế nên giá tiền của mối vé bán ra là $\dfrac{177\;000\;000}{590}=300 \; 000$ đồng.</li></ol></div></div></div><div class="question" id="q_P2_3" data-id="P2_3" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Số năm giảng dạy của một số giáo viên trường THPT A được ghi lại ở bảng sau</div><div class="center"><div class="tp"><div class="table-responsive"><table class="tex-table bordered"><tr><td style="text-align:center">Số năm giảng dạy</td><td style="text-align:center">$[0;5)$</td><td style="text-align:center">$[5;10)$</td><td style="text-align:center">$[10;15)$</td><td style="text-align:center">$[15;20)$</td><td style="text-align:center">$[20;25)$</td></tr><tr><td style="text-align:center">Số giáo viên</td><td style="text-align:center">$5$</td><td style="text-align:center">$25$</td><td style="text-align:center">$33$</td><td style="text-align:center">$29$</td><td style="text-align:center">$8$</td></tr></table></div></div></div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> Mẫu số liệu ở bảng trên có $100$ số liệu</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> Số trung bình của mẫu ghép nhóm là $14$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Sai"><div class="tfc"><b>c.</b> Nhóm chứa mốt của mẫu số liệu trên là nhóm $[5;10)$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Đúng"><div class="tfc"><b>d.</b> Trung vị $Q_2$ của mẫu số liệu ghép nhóm là $\dfrac{430}{33}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <div class="center"><div class="tp"><div class="table-responsive"><table class="tex-table bordered"><tr><td style="text-align:center">Số năm giảng dạy</td><td style="text-align:center">$[0;5)$</td><td style="text-align:center">$[5;10)$</td><td style="text-align:center">$[10;15)$</td><td style="text-align:center">$[15;20)$</td><td style="text-align:center">$[20;25)$</td></tr><tr><td style="text-align:center">Giá trị đại diện</td><td style="text-align:center">$2{,}5$</td><td style="text-align:center">$7{,}5$</td><td style="text-align:center">$12{,}5$</td><td style="text-align:center">$17{,}5$</td><td style="text-align:center">$22{,}5$</td></tr><tr><td style="text-align:center">Số giáo viên</td><td style="text-align:center">$5$</td><td style="text-align:center">$25$</td><td style="text-align:center">$33$</td><td style="text-align:center">$29$</td><td style="text-align:center">$8$</td></tr></table></div></div></div></div><ol class="paren-a"><li><b>Đúng</b>. Mẫu số liệu ở bảng trên có $n=5+25+33+29+8=100$ số liệu.</li><li><b>Sai</b>. Số trung bình của mẫu ghép nhóm là $$\overline{\rm x}=\dfrac{2{,}5\cdot 5+7{,}5 \cdot 25+ 12{,}5 \cdot 33 + 17{,}5 \cdot 29 + 22{,}5 \cdot 8}{100}=13.$$</li><li><b>Sai</b>. Nhóm chứa mốt của mẫu số liệu trên là nhóm có tần số lớn nhất $[10; 15)$.</li><li><b>Đúng</b>.<br> Gọi $x_1$; $x_2$; $x_3$;$\ldots$; $x_{100}$ là mẫu số liệu được xếp theo thứ tự không giảm ($n=100$).<br> Ta có $x_1$, $\ldots$, $x_5 \in [0 ; 5)$; $x_6$, $\ldots$, $x_{30} \in [5; 10)$; $x_{31}$, $\ldots$, $x_{63} \in [10; 15)$; $x_{64}$, $\ldots$, $x_{92} \in [15; 20)$; $x_{93}$, $\ldots$, $x_{100} \in [20; 25)$.<br> Tứ phân vị thứ hai của dãy số liệu $x_1$; $x_2$; $x_3$;...; $x_{100}$ là $\dfrac{1}{2} \cdot \left( x_{50} +x_{51} \right)$.<br> Do $x_{50}$, $x_{51}$ thuộc nhóm $[10;15)$ nên trung vị của mẫu số liệu ghép nhóm là $$Q_2=10+ \dfrac{\dfrac{100}{2}-\left( 5+25 \right)}{33} \cdot \left( 15-10 \right) =\dfrac{430}{33}.$$</li></ol></div></div><div class="question" id="q_P2_4" data-id="P2_4" data-kind="tf" data-part="2"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho hàm số $f(x) = \left\{\begin{aligned}&amp;\dfrac{\sqrt{2x+5}-3}{x-2} &amp;&amp; \text{khi } x &gt; 2 \\&amp;1 - \dfrac{x}{3} &amp;&amp; \text{khi } x \le 2.\end{aligned}\right.$</div></div><div class="opts"><div class="tfrow" data-k="a" data-ans="Đúng"><div class="tfc"><b>a.</b> $f(2) = \dfrac{1}{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="b" data-ans="Sai"><div class="tfc"><b>b.</b> $\lim\limits_{x \to 2^+} f(x) = \dfrac{33}{100}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="c" data-ans="Đúng"><div class="tfc"><b>c.</b> $\lim\limits_{x \to 2^-} f(x) = \dfrac{1}{3}$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div><div class="tfrow" data-k="d" data-ans="Sai"><div class="tfc"><b>d.</b> Hàm số đã cho gián đoạn tại $x=2$</div><div class="tfb"><button type="button" data-v="Đúng">Đúng</button><button type="button" data-v="Sai">Sai</button></div></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-a"><li>Ta có $f(2) = 1 - \dfrac{2}{3} = \dfrac{1}{3}$.</li><li>\[\lim\limits_{x \to 2^+} f(x) = \lim\limits_{x \to 2^+} \dfrac{(\sqrt{2x+5}-3)(\sqrt{2x+5}+3)}{(x-2)(\sqrt{2x+5}+3)} = \lim\limits_{x \to 2^+} \dfrac{2(x-2)}{(x-2)(\sqrt{2x+5}+3)} = \dfrac{2}{\sqrt{9}+3} = \dfrac{1}{3}.\]</li><li>$\lim\limits_{x \to 2^-} f(x) = \lim\limits_{x \to 2^-} \left(1 - \dfrac{x}{3}\right) = \dfrac{1}{3}$.</li><li>Vì $\lim\limits_{x \to 2^+} f(x) = \lim\limits_{x \to 2^-} f(x) = f(2) = \dfrac{1}{3}$ nên hàm số liên tục tại $x=2$.</li></ol></div></div></div></div></section>
+<section class="part" data-part="3"><h3 class="parttitle">PHẦN 3. Câu trắc nghiệm trả lời ngắn</h3><div class="qlist"><div class="question" id="q_P3_1" data-id="P3_1" data-kind="short" data-part="3"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho tam giác $T_1$ có diện tích bằng $2$. Giả sử tam giác $T_2$ đồng dạng với tam giác $T_1$, tam giác $T_3$ đồng dạng với tam giác $T_2 \ldots$ tam giác $T_n$ đồng dạng với tam giác $T_{n-1}$ với tỉ số đồng dạng là $\dfrac{1}{3}$. Khi $n$ tiến tới vô cùng thì tổng diện tích của tất cả các tam giác này bằng bao nhiêu? (làm tròn đến hàng phần trăm).</div></div><div class="opts"><div class="shortrow"><input type="text" class="sans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…"><button type="button" class="chk">Kiểm tra</button></div><div class="true-ans" hidden></div></div><div class="fb"></div><div class="qtools"><button type="button" class="sol-btn" hidden>Xem lời giải</button></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Gọi diện tích các tam giác $T_1, T_2, \ldots, T_{n-1}, T_n$ lần lượt là $S_1, S_2, \ldots, S_{n-1}, S_n$.<br> Vì tam giác $T_n$ đồng dạng với tam giác $T_{n-1}$ với tỉ số đồng dạng $\dfrac{1}{3}$ nên diện tích tam giác $T_n$ bằng $\dfrac{1}{9}$ diện tích tam giác $T_{n-1}$, hay $$ S_n = \dfrac{1}{9}S_{n-1}. $$ Vậy $S_1, S_2, \ldots, S_{n-1}, S_n, \ldots$ lập thành một cấp số nhân lùi vô hạn có số hạng đầu $S_1 = 2$ và công bội $q = \dfrac{1}{9}.$<br> Khi đó, tổng diện tích của tất cả các tam giác nếu $n$ tiến tới vô cùng là $$ S = S_1 + S_2 + \dots + S_{n-1} + S_n + \ldots =\dfrac{1}{1 - \frac{1}{9}} = \dfrac{9}{4}=2{,}25.$$</div></div></div></div></section>
+<section class="part" data-part="4"><h3 class="parttitle">PHẦN 4. Câu hỏi tự luận</h3><div class="qlist"><div class="question" id="q_P4_1" data-id="P4_1" data-kind="essay" data-part="4"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Tính $\lim (2n^3 - 5n^2 + 4n - 1)$.</div></div><div class="opts"><textarea class="essay-input" placeholder="Nhập bài làm tự luận (tự đối chiếu với lời giải sau khi nộp bài)..."></textarea></div><div class="fb"></div><div class="qtools"></div></div><div class="question" id="q_P4_2" data-id="P4_2" data-kind="essay" data-part="4"><div class="qtext"><div class="tp"><b>Câu <span class="qno"></span>:</b> Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với $AB \parallel CD$ và $AB = 2DC$. Gọi $M$ là điểm thuộc cạnh $AB$ sao cho $AM = 2MB$. <ol type="a"><li>Tìm giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.</li><li>Gọi $O$ là giao điểm của $AC$ và $BD$. Chứng minh $OM \parallel (SBC)$.</li><li>Gọi $G$ là trọng tâm tam giác $SAC$. Gọi $K$ là giao điểm của đường thẳng $MG$ với mặt phẳng $(SBD)$. Chứng minh diện tích của tam giác $OMG$ bằng diện tích của tam giác $OKG$.</li></ol></div></div><div class="opts"><textarea class="essay-input" placeholder="Nhập bài làm tự luận (tự đối chiếu với lời giải sau khi nộp bài)..."></textarea></div><div class="fb"></div><div class="qtools"></div></div></div></section>
+
+        <div id="moreWrap" hidden><button type="button" id="moreBtn"></button></div>
+        <div class="submit-wrap" id="submitWrap">
+            <button type="button" class="submit-lt-btn" id="btnSubmitMain">📝 Nộp bài &amp; Xem điểm</button>
+        </div>
+    </main>
+    <nav class="navbar" aria-label="Điều hướng">
+        <div class="navin">
+            <button type="button" class="nbtn" id="navTop" title="Lên đầu trang">⬆ Đầu trang</button>
+            <div class="jump">
+                <label for="navNum">Câu</label>
+                <input type="number" id="navNum" min="1" inputmode="numeric" placeholder="số">
+                <span id="navTotal"></span>
+                <button type="button" class="nbtn" id="navGo">Đi</button>
+            </div>
+            <button type="button" class="nbtn" id="navToc" title="Mục lục câu hỏi">☰ Mục lục</button>
+            <span class="nav-credit"><b>TOÁN ANH KIÊN</b> - 0987 473 509</span>
+        </div>
+    </nav>
+    <div class="modal" id="tocModal" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Mục lục câu hỏi</h2>
+            <div class="tocleg">
+                <span class="t-correct">Đúng</span><span class="t-wrong">Sai</span><span class="t-partial">Một phần / Đã chọn</span><span class="t-none">Chưa làm</span>
+            </div>
+            <div class="tocgrid" id="tocGrid"></div>
+            <div class="mbtns"><button type="button" class="sbtn" id="tocClose" style="background:#6c757d;">Đóng</button></div>
+        </div>
+    </div>
+    <div class="modal" id="summary" role="dialog" aria-modal="true">
+        <div class="mbox">
+            <h2>Kết quả luyện tập</h2>
+            <div id="sumBody"></div>
+            <div id="sumMsg"></div>
+            <div class="mbtns">
+                <button type="button" class="sbtn" id="sumRetry">Làm lại câu chưa đúng</button>
+                <button type="button" class="sbtn warn" id="sumRestart">Làm lại từ đầu</button>
+                <button type="button" class="sbtn" id="sumClose" style="background:#6c757d;">Đóng</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const MEDIA_SCOPE = '.question.shown';
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+        const KEY = {"P1_1": {"k": "mc", "a": "C"}, "P1_2": {"k": "mc", "a": "A"}, "P1_3": {"k": "mc", "a": "A"}, "P1_4": {"k": "mc", "a": "B"}, "P1_5": {"k": "mc", "a": "D"}, "P1_6": {"k": "mc", "a": "B"}, "P1_7": {"k": "mc", "a": "A"}, "P1_8": {"k": "mc", "a": "D"}, "P1_9": {"k": "mc", "a": "B"}, "P1_10": {"k": "mc", "a": "B"}, "P1_11": {"k": "mc", "a": "B"}, "P1_12": {"k": "mc", "a": "C"}, "P2_1": {"k": "tf"}, "P2_2": {"k": "tf"}, "P2_3": {"k": "tf"}, "P2_4": {"k": "tf"}, "P3_1": {"k": "short", "a": "2,25"}, "P4_1": {"k": "essay"}, "P4_2": {"k": "essay"}};
+        const MAX_SCORE = 7.5;
+        const TF_PTS = [0, 0.1, 0.25, 0.5, 1];
+        const $ = (s, r) => (r || document).querySelector(s);
+        const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+        const fmt = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        const STORE_KEY = 'practice:v1:' + location.pathname + '|' + hashStr(document.title + JSON.stringify(KEY));
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+        let state = {};
+        try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+        state.ans = state.ans || {};
+        state.copts = state.copts || {};
+        state.submitted = !!state.submitted;
+        state.set = Object.assign({ sq: false, sc: false, hide: false }, state.set || {});
+        function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+        const questions = $$('.question');
+        const byId = {};
+        questions.forEach(q => { byId[q.dataset.id] = q; });
+        const ORIG_Q = questions.map(q => q.dataset.id);
+        const ORIG_CH = {};
+        questions.forEach(q => { if (q.dataset.kind === 'mc') ORIG_CH[q.dataset.id] = $$('.opt', q).map(o => o.dataset.k); });
+        const res = {};
+        let summaryShown = false;
+        const BLOCK = 5;
+        let shownCount = 0;
+        let io = null;
+        let pendingJump = null;
+        function keepJump() { if (pendingJump) scrollToQuestion(pendingJump, false); }
+        function typesetNodes(nodes) {
+            const run = () => {
+                if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                    MathJax.startup.promise = MathJax.startup.promise
+                        .then(() => MathJax.typesetPromise(nodes))
+                        .then(() => { initMedia(); rearm(); keepJump(); })
+                        .catch(err => console.warn(err));
+                } else setTimeout(run, 150);
+            };
+            run();
+        }
+        function typesetQuestions(els) {
+            const nodes = [];
+            els.forEach(q => { const a = $('.qtext', q), b = $('.opts', q); if (a) nodes.push(a); if (b) nodes.push(b); });
+            typesetNodes(nodes);
+        }
+        function rearm() {
+            const s = $('#moreWrap');
+            if (io && s && !s.hidden) { io.unobserve(s); io.observe(s); }
+        }
+        function visibleQuestion(q) { return !(state.set.hide && q.classList.contains('done-hide')); }
+        function markDone() { questions.forEach(q => { if (q.classList.contains('s-correct')) q.classList.add('done-hide'); }); }
+        function syncParts() { $$('.part').forEach(p => { p.hidden = !p.querySelector('.question.shown'); }); }
+        function updateMore() {
+            const left = Math.max(questions.length - shownCount, 0);
+            $('#moreWrap').hidden = left <= 0;
+            $('#moreBtn').textContent = 'Tải thêm ' + Math.min(BLOCK, left) + ' câu (còn ' + left + ')';
+        }
+        function revealMore(n, exact) {
+            const all = $$('.question');
+            if (shownCount >= all.length) return;
+            const els = [];
+            let added = 0;
+            while (shownCount < all.length && added < n) {
+                const q = all[shownCount++];
+                q.classList.add('shown');
+                els.push(q);
+                if (exact || visibleQuestion(q)) added++;
+            }
+            state.shown = shownCount;
+            save();
+            syncParts();
+            updateMore();
+            typesetQuestions(els);
+        }
+        function resetShown() { questions.forEach(q => q.classList.remove('shown')); shownCount = 0; }
+        function fillBlock() {
+            const vis = $$('.question.shown').filter(visibleQuestion).length;
+            if (vis < BLOCK) revealMore(BLOCK - vis);
+        }
+        function currentOrder() { return $$('.question').map(q => q.dataset.id); }
+        function applyOrder(order) { order.forEach(id => { const q = byId[id]; if (q) q.parentNode.appendChild(q); }); }
+        function renumber() { $$('.question').forEach((q, i) => { const n = $('.qno', q); if (n) n.textContent = i + 1; }); }
+        function layoutChoices(q, letters) {
+            const box = $('.opts', q);
+            letters.forEach((L, i) => {
+                const o = $('.opt[data-k="' + L + '"]', box);
+                if (o) { box.appendChild(o); $('.lab', o).textContent = 'ABCDEFGH'[i] + '.'; }
+            });
+            state.copts[q.dataset.id] = letters;
+        }
+        function arrangeChoices(q) {
+            const base = ORIG_CH[q.dataset.id].slice();
+            layoutChoices(q, state.set.sc ? shuffle(base) : base);
+        }
+        function applyLayout(fresh) {
+            if (fresh) {
+                applyOrder(ORIG_Q);
+                if (state.set.sq) $$('.qlist').forEach(box => shuffle(Array.from(box.children)).forEach(q => box.appendChild(q)));
+                state.order = currentOrder();
+                state.copts = {};
+                questions.forEach(q => { if (q.dataset.kind === 'mc') arrangeChoices(q); });
+            }
+            renumber();
+            save();
+            if (fresh) { resetShown(); revealMore(BLOCK, true); }
+        }
+        function isAnswered(q) {
+            const a = state.ans[q.dataset.id];
+            if (!a) return false;
+            if (q.dataset.kind === 'tf') {
+                const rows = $$('.tfrow', q);
+                return rows.length > 0 && rows.every(r => a[r.dataset.k] === 'Đúng' || a[r.dataset.k] === 'Sai');
+            }
+            return String(a).trim() !== '';
+        }
+        function updateStats() {
+            const total = questions.length;
+            const btnTop = $('#btnResult'), wrapMain = $('#submitWrap');
+            if (!state.submitted) {
+                const done = questions.filter(isAnswered).length;
+                $('#stStats').textContent = 'Đã làm ' + done + '/' + total + ' câu';
+                $('#barFill').style.width = (total ? done / total * 100 : 0) + '%';
+                if (btnTop) btnTop.textContent = '📝 Nộp bài';
+                if (wrapMain) wrapMain.hidden = false;
+                return;
+            }
+            const ids = Object.keys(res);
+            let score = 0, ok = 0;
+            ids.forEach(id => { score += res[id].pts; if (res[id].status === 'correct') ok++; });
+            $('#stStats').textContent = 'Đúng ' + ok + '/' + total + ' · ' + fmt(score) + '/' + fmt(MAX_SCORE) + ' điểm';
+            $('#barFill').style.width = (total ? ids.length / total * 100 : 0) + '%';
+            if (btnTop) btnTop.textContent = '📊 Xem điểm';
+            if (wrapMain) wrapMain.hidden = true;
+        }
+        function finish(q, status, pts, max, silent) {
+            const id = q.dataset.id;
+            res[id] = { status: status, pts: pts, max: max };
+            q.classList.remove('s-correct', 's-wrong', 's-partial');
+            q.classList.add('s-' + status);
+            const fb = $('.fb', q);
+            fb.textContent = status === 'correct' ? '✔ Chính xác' : (status === 'partial' ? '½ Đúng một phần' : '✘ Chưa đúng');
+            fb.className = 'fb f-' + status;
+            const sb = $('.sol-btn', q);
+            if (sb) sb.hidden = false;
+            updateStats();
+            if (!silent) maybeShowSummary();
+        }
+        function answerMC(q, val, silent) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id;
+            if (!state.submitted) {
+                $$('.opt', q).forEach(o => o.classList.toggle('selected', o.dataset.k === val));
+                if (!silent) { state.ans[id] = val; save(); }
+                updateStats();
+                return;
+            }
+            const correct = KEY[id].a;
+            q.dataset.done = '1';
+            $$('.opt', q).forEach(o => {
+                o.classList.remove('selected');
+                o.classList.add('locked');
+                if (o.dataset.k === correct) o.classList.add('correct');
+                else if (o.dataset.k === val) o.classList.add('wrong');
+            });
+            const ok = (val === correct);
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.25 : 0, 0.25, silent);
+        }
+        function pickTF(q, row, val, silent) {
+            if (q.dataset.done) return;
+            const rows = $$('.tfrow', q);
+            if (!state.submitted) {
+                row.dataset.val = val;
+                $$('.tfb button', row).forEach(b => b.classList.toggle('selected', b.dataset.v === val));
+                const map = {};
+                rows.forEach(r => { if (r.dataset.val) map[r.dataset.k] = r.dataset.val; });
+                if (!silent) { state.ans[q.dataset.id] = map; save(); }
+                updateStats();
+                return;
+            }
+            if (row.dataset.graded) return;
+            row.dataset.val = val;
+            row.dataset.graded = '1';
+            const ok = (val === row.dataset.ans);
+            $$('.tfb button', row).forEach(b => {
+                b.classList.remove('selected');
+                b.disabled = true;
+                if (b.dataset.v === row.dataset.ans) b.classList.add('correct');
+                else if (b.dataset.v === val) b.classList.add('wrong');
+            });
+            row.classList.add(ok ? 'r-ok' : 'r-bad');
+            if (rows.every(r => r.dataset.graded)) {
+                const c = rows.filter(r => r.dataset.val === r.dataset.ans).length;
+                const pts = rows.length === 4 ? TF_PTS[c] : (c / rows.length);
+                q.dataset.done = '1';
+                finish(q, c === rows.length ? 'correct' : (c === 0 ? 'wrong' : 'partial'), pts, 1, silent);
+            }
+        }
+        function norm(s) { return s.replace(/\u2212/g, '-').replace(/,/g, '.').replace(/\s+/g, ''); }
+        function sameAns(a, b) {
+            a = norm(a); b = norm(b);
+            if (a === '' || b === '') return false;
+            if (a === b) return true;
+            const x = Number(a), y = Number(b);
+            return isFinite(x) && isFinite(y) && Math.abs(x - y) < 1e-9;
+        }
+        function checkShort(q, silent, text) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, inp = $('.sans', q);
+            if (text !== undefined) inp.value = text;
+            if (!state.submitted) {
+                if (!silent) { state.ans[id] = inp.value; save(); }
+                updateStats();
+                return;
+            }
+            q.dataset.done = '1';
+            inp.readOnly = true;
+            const chkBtn = $('.chk', q);
+            if (chkBtn) chkBtn.disabled = true;
+            const ok = norm(inp.value) !== '' && sameAns(inp.value, KEY[id].a);
+            inp.classList.add(ok ? 'correct' : 'wrong');
+            const ta = $('.true-ans', q);
+            ta.textContent = 'Đáp án đúng: ' + KEY[id].a;
+            ta.hidden = false;
+            finish(q, ok ? 'correct' : 'wrong', ok ? 0.5 : 0, 0.5, silent);
+        }
+        function checkEssay(q, silent, text) {
+            if (q.dataset.done) return;
+            const id = q.dataset.id, inp = $('.essay-input', q);
+            if (text !== undefined) inp.value = text;
+            if (!state.submitted) {
+                if (!silent) { state.ans[id] = inp.value; save(); }
+                updateStats();
+                return;
+            }
+            q.dataset.done = '1';
+            inp.readOnly = true;
+            const hasTxt = inp.value.trim() !== '';
+            finish(q, hasTxt ? 'partial' : 'wrong', 0, 0, silent);
+            const fb = $('.fb', q);
+            fb.textContent = hasTxt ? '📝 Đã ghi nhận bài làm — em bấm "Xem lời giải" để tự đối chiếu nhé.' : '📝 Em chưa nhập bài làm — bấm "Xem lời giải" để tham khảo.';
+            fb.className = 'fb f-partial';
+        }
+        function gradeAll(silent) {
+            questions.forEach(q => {
+                const id = q.dataset.id, kind = q.dataset.kind, a = state.ans[id];
+                if (kind === 'mc') {
+                    answerMC(q, a || '__NONE__', silent);
+                } else if (kind === 'tf') {
+                    const map = a || {};
+                    $$('.tfrow', q).forEach(row => {
+                        pickTF(q, row, map[row.dataset.k] || '__NONE__', silent);
+                    });
+                } else if (kind === 'short') {
+                    checkShort(q, silent, a || '');
+                } else if (kind === 'essay') {
+                    checkEssay(q, silent, a || '');
+                }
+            });
+        }
+        function toggleSol(q, btn) {
+            const s = $('.solution-box', q);
+            if (!s) return;
+            const open = s.style.display === 'block';
+            s.style.display = open ? 'none' : 'block';
+            btn.textContent = open ? 'Xem lời giải' : 'Ẩn lời giải';
+            if (!open) {
+                initMedia();
+                if (!s.dataset.ts) { s.dataset.ts = '1'; typesetNodes([s]); }
+            }
+        }
+        function resetQuestion(q) {
+            const id = q.dataset.id;
+            delete q.dataset.done; delete res[id]; delete state.ans[id];
+            q.classList.remove('s-correct', 's-wrong', 's-partial', 'done-hide');
+            $$('.opt', q).forEach(o => o.classList.remove('locked', 'correct', 'wrong', 'selected'));
+            $$('.tfrow', q).forEach(r => {
+                delete r.dataset.val;
+                delete r.dataset.graded;
+                r.classList.remove('r-ok', 'r-bad');
+                $$('.tfb button', r).forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong', 'selected'); });
+            });
+            const inp = $('.sans', q);
+            if (inp) { inp.value = ''; inp.readOnly = false; inp.classList.remove('correct', 'wrong'); const cb = $('.chk', q); if (cb) cb.disabled = false; }
+            const ess = $('.essay-input', q);
+            if (ess) { ess.value = ''; ess.readOnly = false; }
+            const ta = $('.true-ans', q); if (ta) ta.hidden = true;
+            const fb = $('.fb', q); fb.textContent = ''; fb.className = 'fb';
+            const sb = $('.sol-btn', q); if (sb) { sb.hidden = true; sb.textContent = 'Xem lời giải'; }
+            const s = $('.solution-box', q); if (s) s.style.display = 'none';
+        }
+        function retryWrong() {
+            questions.forEach(q => {
+                const id = q.dataset.id, r = res[id];
+                if (r && r.status === 'correct') return;
+                if (q.dataset.done || state.ans[id]) {
+                    resetQuestion(q);
+                    if (q.dataset.kind === 'mc') arrangeChoices(q);
+                }
+            });
+            state.set.hide = true;
+            $('#optHide').checked = true;
+            document.body.classList.add('hide-done');
+            markDone();
+            state.submitted = false;
+            summaryShown = false;
+            save(); updateStats(); closeSummary();
+            fillBlock();
+            setTimeout(() => {
+                const f = $$('.question.shown').find(visibleQuestion);
+                if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+        function restart(ask) {
+            if (ask && (Object.keys(res).length || Object.keys(state.ans).length) && !confirm('Xoá toàn bộ bài làm và làm lại từ đầu?')) return;
+            questions.forEach(resetQuestion);
+            state.ans = {};
+            state.submitted = false;
+            applyLayout(true);
+            $('#note').textContent = '';
+            summaryShown = false;
+            closeSummary(); updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function buildSummary() {
+            let score = 0;
+            const byPart = {};
+            questions.forEach(q => {
+                const p = q.dataset.part;
+                const b = byPart[p] = byPart[p] || { n: 0, ok: 0, part: 0, done: 0 };
+                b.n++;
+                const r = res[q.dataset.id];
+                if (r) { b.done++; score += r.pts; if (r.status === 'correct') b.ok++; else if (r.status === 'partial') b.part++; }
+            });
+            const pct = MAX_SCORE > 0 ? score / MAX_SCORE * 100 : 0;
+            const names = { 1: 'Phần 1 · Trắc nghiệm', 2: 'Phần 2 · Đúng/Sai', 3: 'Phần 3 · Trả lời ngắn', 4: 'Phần 4 · Tự luận (tự đối chiếu)' };
+            let html = '<div class="bigscore">' + fmt(score) + ' / ' + fmt(MAX_SCORE) + '</div><div class="pct">' + Math.round(pct) + '%</div><ul class="plist">';
+            Object.keys(byPart).sort().forEach(p => {
+                const b = byPart[p];
+                html += '<li><span>' + names[p] + '</span><b>' + b.ok + '/' + b.n + ' đúng' +
+                        (b.part ? ' · ' + b.part + ' một phần' : '') + '</b></li>';
+            });
+            html += '</ul>';
+            $('#sumBody').innerHTML = html;
+            $('#sumMsg').textContent = pct >= 80 ? 'Rất tốt!' : (pct >= 50 ? 'Khá ổn, hãy ôn lại các câu chưa đúng.' : 'Hãy xem lại lời giải và thử lại.');
+            const notOk = questions.filter(q => { const r = res[q.dataset.id]; return !r || r.status !== 'correct'; }).length;
+            $('#sumRetry').hidden = (notOk === 0);
+        }
+        function openSummary() { buildSummary(); $('#summary').classList.add('open'); }
+        function closeSummary() { $('#summary').classList.remove('open'); }
+        function maybeShowSummary() {
+            if (!summaryShown && Object.keys(res).length === questions.length) { summaryShown = true; openSummary(); }
+        }
+        function submitPractice() {
+            if (state.submitted) { openSummary(); return; }
+            const unanswered = questions.filter(q => !isAnswered(q)).length;
+            const msg = unanswered > 0
+                ? 'Em còn ' + unanswered + ' câu chưa làm xong. Em có chắc chắn muốn nộp bài không?'
+                : 'Em đã hoàn thành tất cả các câu. Xác nhận nộp bài để xem điểm và đáp án?';
+            if (!confirm(msg)) return;
+            state.submitted = true;
+            save();
+            gradeAll(true);
+            summaryShown = true;
+            updateStats();
+            openSummary();
+        }
+        document.addEventListener('click', e => {
+            if (e.target.closest('.zoom-toolbar')) return;
+            const opt = e.target.closest('.opt');
+            if (opt) { answerMC(opt.closest('.question'), opt.dataset.k); return; }
+            const tb = e.target.closest('.tfb button');
+            if (tb) { const row = tb.closest('.tfrow'); pickTF(row.closest('.question'), row, tb.dataset.v); return; }
+            const cb = e.target.closest('.chk');
+            if (cb) { checkShort(cb.closest('.question')); return; }
+            const sb = e.target.closest('.sol-btn');
+            if (sb) { toggleSol(sb.closest('.question'), sb); }
+        });
+        document.addEventListener('input', e => {
+            const t = e.target;
+            if (t.classList && t.classList.contains('sans')) {
+                checkShort(t.closest('.question'));
+            } else if (t.classList && t.classList.contains('essay-input')) {
+                checkEssay(t.closest('.question'));
+            }
+        });
+        document.addEventListener('keydown', e => {
+            const t = e.target;
+            if (e.key === 'Enter' && t.classList && t.classList.contains('sans')) { e.preventDefault(); t.blur(); }
+            else if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('opt')) { e.preventDefault(); answerMC(t.closest('.question'), t.dataset.k); }
+            else if (e.key === 'Escape') { closeSummary(); closeToc(); }
+        });
+        $('#btnResult').onclick = submitPractice;
+        $('#btnSubmitMain').onclick = submitPractice;
+        $('#btnRetry').onclick = retryWrong;
+        $('#btnRestart').onclick = () => restart(true);
+        $('#sumRetry').onclick = retryWrong;
+        $('#sumRestart').onclick = () => restart(false);
+        $('#sumClose').onclick = closeSummary;
+        $('#summary').addEventListener('click', e => { if (e.target.id === 'summary') closeSummary(); });
+        $('#moreBtn').onclick = () => revealMore(BLOCK);
+        function onLayoutSetting() {
+            save();
+            if (!state.submitted && Object.keys(state.ans).length === 0) { applyLayout(true); $('#note').textContent = ''; }
+            else $('#note').textContent = 'Tuỳ chọn trộn sẽ áp dụng khi bấm “Làm lại từ đầu”.';
+        }
+        $('#optSQ').checked = state.set.sq;
+        $('#optSC').checked = state.set.sc;
+        $('#optHide').checked = state.set.hide;
+        $('#optSQ').onchange = e => { state.set.sq = e.target.checked; onLayoutSetting(); };
+        $('#optSC').onchange = e => { state.set.sc = e.target.checked; onLayoutSetting(); };
+        $('#optHide').onchange = e => {
+            state.set.hide = e.target.checked;
+            document.body.classList.toggle('hide-done', state.set.hide);
+            if (state.set.hide) markDone(); else questions.forEach(q => q.classList.remove('done-hide'));
+            save(); fillBlock();
+        };
+        document.body.classList.toggle('hide-done', state.set.hide);
+        function scrollToQuestion(q, smooth) { q.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); }
+        function jumpTo(n) {
+            const all = $$('.question');
+            if (!all.length) return;
+            n = Math.min(Math.max(parseInt(n, 10) || 1, 1), all.length);
+            const q = all[n - 1];
+            if (n > shownCount) revealMore(n - shownCount, true);
+            if (q.classList.contains('done-hide')) q.classList.remove('done-hide');
+            pendingJump = q;
+            setTimeout(() => { if (pendingJump === q) pendingJump = null; }, 5000);
+            scrollToQuestion(q, false);
+            q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+            setTimeout(() => q.classList.remove('flash'), 1800);
+            $('#navNum').value = n;
+        }
+        ['wheel', 'touchstart', 'mousedown'].forEach(ev => window.addEventListener(ev, () => { pendingJump = null; }, { passive: true }));
+        window.addEventListener('keydown', e => { if (e.key !== 'Enter') pendingJump = null; });
+        function openToc() {
+            const grid = $('#tocGrid');
+            grid.textContent = '';
+            $$('.question').forEach((q, i) => {
+                const r = res[q.dataset.id];
+                const picked = !state.submitted && isAnswered(q);
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tocitem ' + (r ? 't-' + r.status : (picked ? 't-partial' : 't-none'));
+                b.textContent = i + 1;
+                b.title = 'Câu ' + (i + 1) + (r ? (r.status === 'correct' ? ' · đúng' : (r.status === 'partial' ? ' · một phần' : ' · sai')) : (picked ? ' · đã chọn' : ' · chưa làm'));
+                b.onclick = () => { closeToc(); jumpTo(i + 1); };
+                grid.appendChild(b);
+            });
+            $('#tocModal').classList.add('open');
+        }
+        function closeToc() { $('#tocModal').classList.remove('open'); }
+        $('#navTotal').textContent = '/ ' + questions.length;
+        $('#navNum').max = questions.length;
+        $('#navTop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        $('#navGo').onclick = () => { const v = $('#navNum').value; if (v !== '') jumpTo(v); else $('#navNum').focus(); };
+        $('#navNum').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#navGo').click(); } });
+        $('#navToc').onclick = openToc;
+        $('#tocClose').onclick = closeToc;
+        $('#tocModal').addEventListener('click', e => { if (e.target.id === 'tocModal') closeToc(); });
+        if ('IntersectionObserver' in window) {
+            io = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) revealMore(BLOCK);
+            }, { rootMargin: '300px 0px' });
+            io.observe($('#moreWrap'));
+        }
+        if (state.order && state.order.length === questions.length) applyOrder(state.order);
+        questions.forEach(q => {
+            if (q.dataset.kind !== 'mc') return;
+            const l = state.copts[q.dataset.id];
+            if (l && l.length === ORIG_CH[q.dataset.id].length) layoutChoices(q, l); else arrangeChoices(q);
+        });
+        state.order = currentOrder();
+        renumber();
+        if (state.submitted) {
+            gradeAll(true);
+            summaryShown = true;
+        } else {
+            Object.keys(state.ans).forEach(id => {
+                const q = byId[id];
+                if (!q) return;
+                const a = state.ans[id], kind = q.dataset.kind;
+                if (kind === 'mc') answerMC(q, a, true);
+                else if (kind === 'tf') Object.keys(a).forEach(k => { const row = $('.tfrow[data-k="' + k + '"]', q); if (row) pickTF(q, row, a[k], true); });
+                else if (kind === 'short') checkShort(q, true, a);
+                else if (kind === 'essay') checkEssay(q, true, a);
+            });
+        }
+        if (state.set.hide) markDone();
+        (function () {
+            const all = $$('.question');
+            let need = Math.max(BLOCK, state.shown || 0);
+            all.forEach((q, i) => { if (state.ans[q.dataset.id]) need = Math.max(need, i + 1); });
+            need = Math.min(all.length, Math.ceil(need / BLOCK) * BLOCK);
+            revealMore(need, true);
+        })();
+        updateStats();
+        save();
+    </script>
+</body>
+</html>
